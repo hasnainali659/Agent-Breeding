@@ -1,0 +1,67 @@
+version: "3.9"
+
+services:
+  # ─── Core Infrastructure ─────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: agentbreeding-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: agentbreeding-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: agentbreeding-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # ─── Application ─────────────────────────────────
+  api:
+    build: .
+    container_name: agentbreeding-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - REDIS_URL=redis://redis:6379
+      - QDRANT_URL=http://qdrant:6333
+    depends_on:
+      - mongodb
+      - redis
+      - qdrant
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: agentbreeding-dashboard
+    command: streamlit run dashboard/app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - REDIS_URL=redis://redis:6379
+      - QDRANT_URL=http://qdrant:6333
+    depends_on:
+      - mongodb
+      - api
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  qdrant_data:

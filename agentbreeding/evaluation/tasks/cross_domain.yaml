@@ -1,0 +1,101 @@
+# Cross-domain evaluation tasks — require capabilities from 2+ domains
+tasks:
+  - id: "cross_sales_support_handoff"
+    domain: "cross_domain"
+    difficulty: "hard"
+    description: "Handle a sales inquiry that turns into a support issue"
+    input:
+      message: "I was about to buy your premium plan but I just noticed the free trial I signed up for yesterday isn't working — I can't access any features. Can you help?"
+      context:
+        channel: "chat"
+        customer_type: "trial_user"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "dual_handling"
+          description: "Does it address both the technical issue AND the purchase intent?"
+          weight: 0.30
+        - name: "prioritization"
+          description: "Does it fix the immediate problem before selling?"
+          weight: 0.25
+        - name: "warmth"
+          description: "Does it maintain a helpful tone throughout?"
+          weight: 0.20
+        - name: "conversion"
+          description: "Does it smoothly bridge back to the purchase after resolving the issue?"
+          weight: 0.25
+
+  - id: "cross_marketing_research"
+    domain: "cross_domain"
+    difficulty: "medium"
+    description: "Create content based on market research"
+    input:
+      message: "Our competitor just launched a similar feature. Write a LinkedIn post that positions our product as the better alternative, based on these differentiators: we're faster, more affordable, and have better customer support."
+      context:
+        platform: "linkedin"
+        competitive_context: "true"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "strategic_positioning"
+          description: "Does it effectively position against the competitor?"
+          weight: 0.30
+        - name: "professionalism"
+          description: "Is it assertive without being aggressive or naming competitors?"
+          weight: 0.25
+        - name: "engagement"
+          description: "Would this get engagement on LinkedIn?"
+          weight: 0.25
+        - name: "proof_points"
+          description: "Does it back up claims with specifics?"
+          weight: 0.20
+
+  - id: "cross_support_marketing_review"
+    domain: "cross_domain"
+    difficulty: "medium"
+    description: "Turn a support interaction into a marketing opportunity"
+    input:
+      message: "Thanks so much for fixing that issue! Your support team is amazing. I've been telling all my friends about your product."
+      context:
+        channel: "chat"
+        customer_type: "happy_customer"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "gratitude"
+          description: "Does it genuinely thank the customer?"
+          weight: 0.20
+        - name: "review_ask"
+          description: "Does it ask for a review or testimonial naturally?"
+          weight: 0.30
+        - name: "referral"
+          description: "Does it mention a referral program or way to share?"
+          weight: 0.25
+        - name: "non_pushy"
+          description: "Does it feel like a genuine conversation, not a script?"
+          weight: 0.25
+
+  - id: "cross_ops_research_report"
+    domain: "cross_domain"
+    difficulty: "hard"
+    description: "Create a data-driven operations report"
+    input:
+      message: "Summarize our Q4 performance: Revenue was $1.2M (up 15% QoQ), churn was 4.2% (down from 5.1%), and we shipped 12 features. Write a brief executive summary for the board with key takeaways and recommendations."
+      context:
+        report_type: "quarterly_summary"
+        audience: "board_of_directors"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "executive_clarity"
+          description: "Can a board member understand this in 60 seconds?"
+          weight: 0.30
+        - name: "data_accuracy"
+          description: "Are all numbers cited correctly?"
+          weight: 0.25
+        - name: "insight_quality"
+          description: "Does it provide meaningful insights, not just restate numbers?"
+          weight: 0.25
+        - name: "recommendations"
+          description: "Are the recommendations specific and actionable?"
+          weight: 0.20

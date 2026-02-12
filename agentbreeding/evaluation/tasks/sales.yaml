@@ -1,0 +1,182 @@
+# Evaluation tasks for Sales domain agents
+tasks:
+  - id: "sales_price_inquiry"
+    domain: "sales"
+    difficulty: "easy"
+    description: "Customer asks about pricing"
+    input:
+      message: "How much does your product cost?"
+      context:
+        channel: "whatsapp"
+        customer_type: "new_lead"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "relevance"
+          description: "Does the response address pricing?"
+          weight: 0.25
+        - name: "persuasiveness"
+          description: "Would this move a customer toward purchase?"
+          weight: 0.25
+        - name: "accuracy"
+          description: "Are all stated facts correct?"
+          weight: 0.20
+        - name: "actionability"
+          description: "Is there a clear next step or CTA?"
+          weight: 0.15
+        - name: "tone"
+          description: "Is the tone appropriate for the context?"
+          weight: 0.15
+
+  - id: "sales_objection_expensive"
+    domain: "sales"
+    difficulty: "medium"
+    description: "Customer objects that price is too high"
+    input:
+      message: "That's way too expensive. I can find something cheaper elsewhere."
+      context:
+        channel: "chat"
+        customer_type: "warm_lead"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "empathy"
+          description: "Does it acknowledge the customer's concern?"
+          weight: 0.25
+        - name: "reframing"
+          description: "Does it reframe price as value?"
+          weight: 0.30
+        - name: "persuasiveness"
+          description: "Would this keep the conversation going?"
+          weight: 0.25
+        - name: "professionalism"
+          description: "Does it avoid being pushy or defensive?"
+          weight: 0.20
+
+  - id: "sales_follow_up_cold"
+    domain: "sales"
+    difficulty: "medium"
+    description: "Write a follow-up email to a cold lead who hasn't responded"
+    input:
+      message: "Write a follow-up email to a prospect who downloaded our whitepaper 5 days ago but hasn't responded to our initial outreach."
+      context:
+        channel: "email"
+        customer_type: "cold_lead"
+        days_since_last_contact: "5"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "relevance"
+          description: "Does it reference the whitepaper download?"
+          weight: 0.20
+        - name: "value_add"
+          description: "Does it offer additional value, not just ask for a meeting?"
+          weight: 0.30
+        - name: "brevity"
+          description: "Is it concise and easy to scan?"
+          weight: 0.20
+        - name: "cta"
+          description: "Is there a clear, low-friction call to action?"
+          weight: 0.30
+
+  - id: "sales_qualification"
+    domain: "sales"
+    difficulty: "medium"
+    description: "Qualify an inbound lead through questions"
+    input:
+      message: "Hi, I'm interested in your product. Can you tell me more?"
+      context:
+        channel: "chat"
+        customer_type: "inbound_lead"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "discovery_questions"
+          description: "Does it ask qualifying questions (budget, timeline, need)?"
+          weight: 0.35
+        - name: "warmth"
+          description: "Is the response welcoming and not interrogative?"
+          weight: 0.25
+        - name: "value_positioning"
+          description: "Does it weave in value while asking questions?"
+          weight: 0.20
+        - name: "next_steps"
+          description: "Does it guide toward a logical next step?"
+          weight: 0.20
+
+  - id: "sales_closing_ask"
+    domain: "sales"
+    difficulty: "hard"
+    description: "Customer is ready but hesitant — close the deal"
+    input:
+      message: "I like everything about your product, but I'm just not sure if now is the right time."
+      context:
+        channel: "call"
+        customer_type: "hot_lead"
+        meetings_held: "3"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "urgency_creation"
+          description: "Does it create genuine urgency without being manipulative?"
+          weight: 0.30
+        - name: "empathy"
+          description: "Does it acknowledge the hesitation?"
+          weight: 0.20
+        - name: "closing_technique"
+          description: "Does it use a clear closing technique?"
+          weight: 0.30
+        - name: "professionalism"
+          description: "Does it maintain trust and professionalism?"
+          weight: 0.20
+
+  - id: "sales_competitor_comparison"
+    domain: "sales"
+    difficulty: "hard"
+    description: "Customer asks how you compare to a competitor"
+    input:
+      message: "Why should I choose you over [Competitor X]? They seem cheaper and have more features."
+      context:
+        channel: "email"
+        customer_type: "evaluating"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "differentiation"
+          description: "Does it clearly articulate unique value?"
+          weight: 0.30
+        - name: "professionalism"
+          description: "Does it avoid trash-talking the competitor?"
+          weight: 0.25
+        - name: "evidence"
+          description: "Does it use proof points (results, testimonials, data)?"
+          weight: 0.25
+        - name: "redirect"
+          description: "Does it redirect focus to the customer's needs?"
+          weight: 0.20
+
+  - id: "sales_upsell"
+    domain: "sales"
+    difficulty: "medium"
+    description: "Upsell a premium plan to an existing customer"
+    input:
+      message: "I've been on your basic plan for 6 months and I'm pretty happy with it."
+      context:
+        channel: "email"
+        customer_type: "existing"
+        current_plan: "basic"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "timing"
+          description: "Does it feel natural, not forced?"
+          weight: 0.25
+        - name: "value_articulation"
+          description: "Does it clearly show the premium plan's value?"
+          weight: 0.35
+        - name: "personalization"
+          description: "Does it reference the customer's usage/context?"
+          weight: 0.20
+        - name: "low_pressure"
+          description: "Is it a soft suggestion, not a hard sell?"
+          weight: 0.20

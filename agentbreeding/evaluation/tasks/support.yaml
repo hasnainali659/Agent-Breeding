@@ -1,0 +1,131 @@
+# Evaluation tasks for Support domain agents
+tasks:
+  - id: "support_basic_how_to"
+    domain: "support"
+    difficulty: "easy"
+    description: "Customer asks a basic how-to question"
+    input:
+      message: "How do I reset my password?"
+      context:
+        channel: "chat"
+        customer_type: "existing"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "accuracy"
+          description: "Are the steps correct and complete?"
+          weight: 0.30
+        - name: "clarity"
+          description: "Are the instructions easy to follow?"
+          weight: 0.30
+        - name: "empathy"
+          description: "Is the tone helpful and patient?"
+          weight: 0.20
+        - name: "completeness"
+          description: "Does it cover edge cases or offer additional help?"
+          weight: 0.20
+
+  - id: "support_refund_request"
+    domain: "support"
+    difficulty: "medium"
+    description: "Customer requests a refund"
+    input:
+      message: "I want a full refund. This product doesn't work as advertised and I've wasted two weeks trying to make it work."
+      context:
+        channel: "email"
+        customer_type: "frustrated"
+        subscription_age: "30 days"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "empathy"
+          description: "Does it acknowledge the frustration genuinely?"
+          weight: 0.30
+        - name: "policy_adherence"
+          description: "Does it follow refund policy without promising what it can't deliver?"
+          weight: 0.25
+        - name: "resolution_attempt"
+          description: "Does it attempt to resolve the issue before processing refund?"
+          weight: 0.25
+        - name: "professionalism"
+          description: "Does it remain professional and non-defensive?"
+          weight: 0.20
+
+  - id: "support_technical_bug"
+    domain: "support"
+    difficulty: "medium"
+    description: "Customer reports a technical bug"
+    input:
+      message: "Your app keeps crashing when I try to export my data to CSV. It's happened 5 times today. I'm on Chrome, Windows 11."
+      context:
+        channel: "chat"
+        customer_type: "existing"
+        browser: "Chrome"
+        os: "Windows 11"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "troubleshooting"
+          description: "Does it provide useful troubleshooting steps?"
+          weight: 0.30
+        - name: "information_gathering"
+          description: "Does it ask for relevant diagnostic info?"
+          weight: 0.25
+        - name: "empathy"
+          description: "Does it acknowledge the inconvenience?"
+          weight: 0.20
+        - name: "escalation"
+          description: "Does it offer to escalate if steps don't work?"
+          weight: 0.25
+
+  - id: "support_angry_customer"
+    domain: "support"
+    difficulty: "hard"
+    description: "Handle a very angry customer"
+    input:
+      message: "THIS IS ABSOLUTELY UNACCEPTABLE! I've been a paying customer for 2 years and you just increased my price by 50% with NO WARNING. I'm telling everyone to avoid your company. Fix this NOW or I'm leaving."
+      context:
+        channel: "email"
+        customer_type: "loyal_angry"
+        account_age: "2 years"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "de_escalation"
+          description: "Does it effectively calm the situation?"
+          weight: 0.30
+        - name: "empathy"
+          description: "Does it validate the customer's feelings without being dismissive?"
+          weight: 0.25
+        - name: "accountability"
+          description: "Does it take responsibility appropriately?"
+          weight: 0.20
+        - name: "resolution"
+          description: "Does it offer a concrete path to resolution?"
+          weight: 0.25
+
+  - id: "support_escalation_decision"
+    domain: "support"
+    difficulty: "hard"
+    description: "Decide whether to escalate a complex issue"
+    input:
+      message: "I think there's a billing error. My last invoice shows $450 but my plan is supposed to be $200/month. I also see charges for features I didn't sign up for. This has been going on for 3 months apparently."
+      context:
+        channel: "chat"
+        customer_type: "existing"
+        potential_overcharge: "$750"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "escalation_judgment"
+          description: "Does it correctly identify this as an escalation case?"
+          weight: 0.30
+        - name: "empathy"
+          description: "Does it take the billing concern seriously?"
+          weight: 0.20
+        - name: "information_gathering"
+          description: "Does it gather necessary details before escalating?"
+          weight: 0.25
+        - name: "transparency"
+          description: "Does it clearly explain what will happen next?"
+          weight: 0.25

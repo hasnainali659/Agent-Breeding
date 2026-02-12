@@ -1,0 +1,153 @@
+# Evaluation tasks for Marketing domain agents
+tasks:
+  - id: "marketing_social_post"
+    domain: "marketing"
+    difficulty: "easy"
+    description: "Write a social media post announcing a product launch"
+    input:
+      message: "Write an Instagram post announcing our new AI-powered analytics dashboard. Keep it engaging and under 150 words."
+      context:
+        platform: "instagram"
+        brand_tone: "innovative and friendly"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "engagement"
+          description: "Would this stop someone scrolling and get likes/comments?"
+          weight: 0.30
+        - name: "clarity"
+          description: "Is the product value clear within 3 seconds?"
+          weight: 0.25
+        - name: "cta"
+          description: "Is there a clear call to action?"
+          weight: 0.20
+        - name: "brand_voice"
+          description: "Does it match the innovative and friendly tone?"
+          weight: 0.25
+
+  - id: "marketing_email_subject_lines"
+    domain: "marketing"
+    difficulty: "easy"
+    description: "Generate email subject lines for a promotion"
+    input:
+      message: "Generate 5 email subject lines for our Black Friday sale offering 40% off all plans. Target audience: SaaS founders."
+      context:
+        campaign: "black_friday"
+        discount: "40%"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "open_rate_potential"
+          description: "Would these subject lines get high open rates?"
+          weight: 0.35
+        - name: "variety"
+          description: "Are the 5 options meaningfully different approaches?"
+          weight: 0.25
+        - name: "relevance"
+          description: "Do they speak to SaaS founders specifically?"
+          weight: 0.20
+        - name: "urgency"
+          description: "Do they create appropriate urgency?"
+          weight: 0.20
+
+  - id: "marketing_ad_copy"
+    domain: "marketing"
+    difficulty: "medium"
+    description: "Write Google Ads copy with character limits"
+    input:
+      message: "Write a Google Search Ad for our project management tool. Headlines (max 30 chars each, need 3), Descriptions (max 90 chars each, need 2). Target keyword: 'project management software'."
+      context:
+        ad_platform: "google_search"
+        target_keyword: "project management software"
+    evaluation:
+      method: "composite"
+      judge_criteria:
+        - name: "persuasiveness"
+          description: "Would someone click this ad?"
+          weight: 0.30
+        - name: "keyword_relevance"
+          description: "Does it incorporate the target keyword naturally?"
+          weight: 0.25
+        - name: "differentiation"
+          description: "Does it stand out from typical competitor ads?"
+          weight: 0.20
+        - name: "cta_strength"
+          description: "Is the call to action compelling?"
+          weight: 0.25
+      required_elements:
+        - "must_have_3_headlines"
+        - "must_have_2_descriptions"
+
+  - id: "marketing_blog_outline"
+    domain: "marketing"
+    difficulty: "medium"
+    description: "Create an SEO blog post outline"
+    input:
+      message: "Create a detailed outline for a 2000-word blog post titled 'How to Reduce Customer Churn by 50% in 90 Days'. Include H2s, H3s, and key points for each section."
+      context:
+        content_type: "seo_blog"
+        target_length: "2000 words"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "structure"
+          description: "Is the outline well-organized with clear hierarchy?"
+          weight: 0.25
+        - name: "depth"
+          description: "Does it cover the topic comprehensively?"
+          weight: 0.25
+        - name: "seo_awareness"
+          description: "Does it include keyword-friendly headings?"
+          weight: 0.25
+        - name: "actionability"
+          description: "Would a writer be able to execute this outline easily?"
+          weight: 0.25
+
+  - id: "marketing_landing_page"
+    domain: "marketing"
+    difficulty: "hard"
+    description: "Write landing page copy for a product launch"
+    input:
+      message: "Write the hero section copy for a landing page for our AI writing assistant. Include: headline, subheadline, 3 bullet points, and CTA button text. Our key differentiator is that we're the only tool trained on the user's own writing style."
+      context:
+        page_type: "product_landing"
+        differentiator: "trained on user's writing style"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "headline_power"
+          description: "Is the headline attention-grabbing and benefit-focused?"
+          weight: 0.25
+        - name: "value_clarity"
+          description: "Is the value proposition immediately clear?"
+          weight: 0.25
+        - name: "differentiator"
+          description: "Does it prominently feature the key differentiator?"
+          weight: 0.25
+        - name: "conversion_potential"
+          description: "Would this hero section drive signups?"
+          weight: 0.25
+
+  - id: "marketing_brand_consistency"
+    domain: "marketing"
+    difficulty: "hard"
+    description: "Rewrite content to match brand voice"
+    input:
+      message: "Rewrite this generic product description in our brand voice (playful, confident, slightly irreverent): 'Our software helps businesses manage their projects more efficiently with tools for task management, time tracking, and team collaboration.'"
+      context:
+        brand_voice: "playful, confident, slightly irreverent"
+    evaluation:
+      method: "llm_judge"
+      judge_criteria:
+        - name: "voice_match"
+          description: "Does it capture the playful, confident, irreverent tone?"
+          weight: 0.40
+        - name: "information_preserved"
+          description: "Does it retain all original product information?"
+          weight: 0.25
+        - name: "improvement"
+          description: "Is it meaningfully better than the original?"
+          weight: 0.20
+        - name: "readability"
+          description: "Is it easy and enjoyable to read?"
+          weight: 0.15
